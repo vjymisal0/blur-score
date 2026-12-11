@@ -1,6 +1,6 @@
 {
   "name": "blur-score",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "funding": [
     "https://github.com/sponsors/vjymisal0",
     "https://buymeacoffee.com/vjymisal0"
@@ -44,7 +44,11 @@
     "laplacian",
     "sharp"
   ],
-  "author": "Vijay Misal <misalvijay153@gmail.com>",
+  "author": {
+    "name": "Vijay Misal",
+    "email": "misalvijay153@gmail.com",
+    "url": "https://github.com/vjymisal0"
+  },
   "license": "MIT",
   "dependencies": {
     "sharp": "0.35.5"
