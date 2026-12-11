@@ -1,6 +1,7 @@
 {
   "name": "blur-score",
-  "version": "1.0.8",
+  "version": "1.0.9",
+  "funding": "https://github.com/sponsors/vjymisal0",
   "description": "Detect how blurry an image is (0-1 sharpness score) using Laplacian variance",
   "repository": {
     "type": "git",

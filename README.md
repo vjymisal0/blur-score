@@ -81,3 +81,7 @@ MIT
 ## Limitations
 
 Sharpness scores are heuristic and can vary with image size, noise, compression, and texture. They are not a camera-focus measurement.
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
