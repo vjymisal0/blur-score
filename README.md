@@ -1,11 +1,15 @@
 # blur-score
 
+[![npm version](https://img.shields.io/npm/v/blur-score.svg)](https://www.npmjs.com/package/blur-score)
+[![npm downloads](https://img.shields.io/npm/dm/blur-score.svg)](https://www.npmjs.com/package/blur-score)
+[![CI](https://github.com/vjymisal0/blur-score/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/blur-score/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Detect how blurry an image is. Returns a sharpness score from `0` (very blurry) to `1` (very sharp) using the [variance of Laplacian](https://en.wikipedia.org/wiki/Discrete_Laplace_operator) method.
+
 ## Module format
 
 This package supports both ESM and CommonJS. CommonJS calls return the same Promises as the ESM API.
-
-
-Detect how blurry an image is. Returns a sharpness score from `0` (very blurry) to `1` (very sharp) using the [variance of Laplacian](https://en.wikipedia.org/wiki/Discrete_Laplace_operator) method.
 
 ## Install
 
