@@ -78,13 +78,13 @@ Real Laplacian variance is much lower than you might expect: a genuinely sharp h
 
 **Known limitation:** this method measures edge/high-frequency content, not "blur" directly. A photo with genuinely low detail - a soft-focus shot, a shallow depth-of-field background, a smooth studio backdrop - can score similarly low even when perfectly sharp, because there just isn't much high-frequency content to measure. If your images are visually distinctive in this way (product shots on plain backgrounds, portraits, macro photography), test against a representative sample and adjust `calibration` or your threshold accordingly rather than trusting the default blindly.
 
-## License
-
-MIT
-
 ## Limitations
 
 Sharpness scores are heuristic and can vary with image size, noise, compression, and texture. They are not a camera-focus measurement.
+
+## License
+
+MIT
 
 ## Support
 
