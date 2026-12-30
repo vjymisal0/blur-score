@@ -17,7 +17,7 @@ This package supports both ESM and CommonJS. CommonJS calls return the same Prom
 npm install blur-score
 ```
 
-Requires Node.js >= 18. Uses [`sharp`](https://sharp.pixelplumbing.com/) internally for image decoding.
+Requires Node.js >= 20.9. Uses [`sharp`](https://sharp.pixelplumbing.com/) internally for image decoding.
 
 ## Usage
 
@@ -50,14 +50,16 @@ const { getBlurScore, isBlurry } = await import('blur-score');
 Returns `Promise<number>` - a sharpness score between 0 and 1.
 
 - `input`: a file path (`string`), an `http(s)` URL (`string`), or image bytes (`Buffer` / `Uint8Array`).
-- `options.calibration` (default `60`): the Laplacian variance value that maps to a score of `0.5`. Raise it if sharp images score too high for your dataset; lower it if blurry images score too high.
+- `options.calibration` (default `60`): the Laplacian variance value that maps to a score of `0.5`. Raise it if sharp images score too high for your dataset; lower it if blurry images score too high. Must be a finite number above 0.
 
 ### `isBlurry(input, threshold?, options?)`
 
 Returns `Promise<boolean>` - `true` when the image's sharpness score is **below** `threshold`.
 
-- `threshold` (default `0.5`): the cutoff sharpness score.
+- `threshold` (default `0.5`): the cutoff sharpness score, from 0 to 1.
 - `options`: same as `getBlurScore`.
+
+Both functions reject with a `TypeError` when `options`, `calibration` or `threshold` has the wrong type, and with a `RangeError` when a number is out of range.
 
 ## How it works
 

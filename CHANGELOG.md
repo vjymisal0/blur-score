@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Stricter checks: `calibration` must now be a finite number above 0, and `threshold` a number from 0 to 1. A wrong type rejects with a `TypeError` and a number out of range with a `RangeError`. Before, `calibration: 0` could return `NaN`, a negative value could score a blurry image 1, and a `NaN` threshold always gave `false`, so blurry images passed.
+- `options` that is `null` or not an object rejects with a clear `TypeError`.
+- README: the package needs Node.js 20.9 or later, not 18.
+- Set the package homepage to https://blur-score.vijaymisal.tech.
+
 ## 1.0.12
 
 - Raise `engines.node` to `>=20.9.0`. The `sharp` 0.35 dependency already required Node 20.9.0, so Node 18 never worked; the field now says so.

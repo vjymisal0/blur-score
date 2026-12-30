@@ -3,6 +3,7 @@ export interface BlurScoreOptions {
    * Laplacian variance value that maps to a sharpness score of 0.5.
    * Raise it if sharp images are being scored too high; lower it if
    * blurry images are being scored too high. Default: 60.
+   * Must be a finite number above 0.
    */
   calibration?: number;
 }
@@ -18,7 +19,8 @@ export function getBlurScore(
 
 /**
  * Determines whether an image is blurry relative to a sharpness threshold.
- * An image is considered blurry when its sharpness score is below `threshold`.
+ * An image is considered blurry when its sharpness score is below `threshold`,
+ * a number from 0 to 1. Default: 0.5.
  */
 export function isBlurry(
   input: string | Buffer | Uint8Array,

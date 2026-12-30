@@ -55,3 +55,40 @@ test('accepts a file path', async () => {
 test('rejects unsupported input types', async () => {
   await assert.rejects(() => getBlurScore(12345), TypeError);
 });
+
+test('rejects a calibration that cannot give a score', async () => {
+  const flat = await sharp({ create: { width: 8, height: 8, channels: 3, background: '#888' } }).png().toBuffer();
+  for (const calibration of [0, -1, NaN, Infinity]) {
+    await assert.rejects(() => getBlurScore(flat, { calibration }), { name: 'RangeError', message: /calibration/ });
+    await assert.rejects(() => isBlurry(flat, 0.5, { calibration }), { name: 'RangeError', message: /calibration/ });
+  }
+  for (const calibration of ['60', null, true]) {
+    await assert.rejects(() => getBlurScore(flat, { calibration }), { name: 'TypeError', message: /calibration/ });
+  }
+});
+
+test('rejects a threshold that is not a number from 0 to 1', async () => {
+  const png = await makeCheckerboardPng();
+  for (const threshold of [-0.1, 1.1, NaN, Infinity]) {
+    await assert.rejects(() => isBlurry(png, threshold), { name: 'RangeError', message: /threshold/ });
+  }
+  for (const threshold of ['0.5', null, { calibration: 60 }]) {
+    await assert.rejects(() => isBlurry(png, threshold), { name: 'TypeError', message: /threshold/ });
+  }
+});
+
+test('rejects options that are not an object with a clear message', async () => {
+  const png = await makeCheckerboardPng();
+  for (const options of [null, 60]) {
+    await assert.rejects(() => getBlurScore(png, options), { name: 'TypeError', message: /options must be an object/ });
+    await assert.rejects(() => isBlurry(png, 0.5, options), { name: 'TypeError', message: /options must be an object/ });
+  }
+});
+
+test('keeps accepting the ends of each range and missing values', async () => {
+  const png = await makeCheckerboardPng();
+  assert.equal(await isBlurry(png, 0), false);
+  assert.equal(await isBlurry(png, 1), true);
+  assert.equal(await isBlurry(png, undefined, { calibration: undefined }), await isBlurry(png));
+  assert.ok((await getBlurScore(png, { calibration: 0.001 })) > 0.99);
+});
